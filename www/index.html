@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>StreamZap</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #050508; color: #fff;
+        font-family: -apple-system, system-ui, sans-serif; }
+      .wrap { display: flex; flex-direction: column; align-items: center;
+        justify-content: center; height: 100%; gap: 16px; text-align: center; padding: 24px; }
+      .bolt { font-size: 56px; color: #FFD600; line-height: 1; }
+      .spinner { width: 36px; height: 36px; border-radius: 50%;
+        border: 3px solid rgba(255,214,0,.25); border-top-color: #FFD600;
+        animation: spin 0.9s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      p { margin: 0; color: #9ca3af; font-size: 15px; }
+      a { color: #FFD600; }
+    </style>
+  </head>
+  <body>
+    <!-- Fallback only: with server.url set in capacitor.config.ts, Capacitor
+         loads https://streamzapio.netlify.app/ directly. This file is shown
+         only if that remote load fails / in local preview. -->
+    <div class="wrap">
+      <div class="bolt">&#9889;</div>
+      <div class="spinner"></div>
+      <p>Loading StreamZap…<br />
+      No connection? <a href="https://streamzapio.netlify.app/">Open in browser</a></p>
+    </div>
+    <script>
+      // If this fallback is ever served locally inside the app, bounce to the live site.
+      if (location.protocol === 'capacitor:' || location.protocol === 'https:' && location.host.indexOf('localhost') === -1) {
+        // no-op: remote mode already handled by Capacitor
+      }
+    </script>
+  </body>
+</html>
